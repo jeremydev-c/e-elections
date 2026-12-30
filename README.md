@@ -34,6 +34,20 @@ Feature phones are supported too: a `*2027#` **USSD** gateway (Africa's Talking 
 
 *Screenshots use fictional test data.*
 
+## Group elections
+
+A school, chama, SACCO, club or congregation can run its own election at `/start`. The organiser answers five questions: who is voting, the name, the voters, the posts and candidates, and when it ends. There are two ways to vote:
+
+- **On their own phone.** Each voter gets an eight-character code that works once, sent by WhatsApp or printed on a slip with a QR code.
+- **At a booth**, for schools. The school uploads its class lists (Excel, CSV, or photos of printed lists) and checks what was read. On the day, a helper at `/e/.../desk` taps a student's name and a ballot opens on a free booth screen (`/booth`), with only the posts that student's class votes for. The booth clears itself after every vote.
+
+- Nobody, including the organiser, can see a result until voting ends. The organiser sees only who has voted.
+- Each election has its own hash chain, tied to its name, posts and candidates. The results page rechecks every ballot and compares the count with the turnout.
+- Codes are derived from a server key when needed and are never stored in the database.
+- Class lists and photos are read in the organiser's browser and never uploaded. Only names, admission numbers and classes are kept. Printed lists work; handwriting mostly does not, and doubtful names have to be checked before going on.
+- A booth forgets the voter in the same transaction that stores the ballot. The helper's link opens only the desk: it cannot end the election, delete it or show results.
+- There is no face or fingerprint check here. Whoever holds a code can vote with it, and a dishonest helper could tap the name of someone absent, so give codes to the right people and have an observer from each side at the desk. This suits groups whose members know one another, not public elections.
+
 ## Security highlights
 
 - **Tamper-evident ledger:** each ballot carries the SHA-256 hash of the one before it, plus a server HMAC seal whose key never touches the database. Change, delete or reorder one ballot and the chain breaks; rewriting the whole chain is caught by the seals. Each county has its own chain (so counties never queue behind each other), and one Merkle root fingerprints the whole election.
@@ -51,6 +65,10 @@ Full details: [SECURITY.md](SECURITY.md).
 | Test | Result |
 |---|---|
 | Automated security suite (`scripts/security-test.ts`) | **39 / 39 passed** |
+| Group elections, start to finish (`scripts/group-test.ts`) | **55 / 55 passed** |
+| School election: 560 simulated students, 12 classes, 8 booths (`scripts/school-test.ts`) | **43 / 43 passed**, every total exact |
+| Reading class lists from Excel and CSV (`scripts/class-list-test.ts`) | **23 / 23 passed** |
+| Reading class lists from photos, 4 computer-made pictures (`scripts/photo-list-test.ts`) | 111 of 128 students exactly right; all 17 mistakes marked for checking |
 | Face engine on real photos (`scripts/face-engine-test.ts`) | **13 / 13 passed** |
 | Face verification accuracy, LFW 6,000 pairs (`scripts/benchmark-lfw.ts`) | **99.85%** (± 0.17); 0 / 3,000 false accepts and 99.07% true accepts at the app's threshold |
 | Server time for one face scan (6 frames, laptop) | ≈ 0.8 s |
@@ -65,7 +83,7 @@ The election simulation stands in for the face match with the signed session the
 
 ## Tech stack
 
-Next.js 16 (App Router), React 19, TypeScript, MongoDB with Mongoose, ONNX Runtime (server face engine: SCRFD, ArcFace, MiniFASNet), Google MediaPipe (camera guidance in the browser), SimpleWebAuthn (fingerprint / passkeys), `jose` (sessions), Tailwind CSS, Recharts.
+Next.js 16 (App Router), React 19, TypeScript, MongoDB with Mongoose, ONNX Runtime (server face engine: SCRFD, ArcFace, MiniFASNet), Google MediaPipe (camera guidance in the browser), SimpleWebAuthn (fingerprint / passkeys), `jose` (sessions), Tailwind CSS, three.js (the bead scenes on the home page), Tesseract (photos of class lists, in the browser), Recharts.
 
 ## Run it locally
 
@@ -87,14 +105,22 @@ Run the security tests (no database needed):
 npx tsx scripts/security-test.ts
 ```
 
+Run the group election test against a throwaway database (it refuses any other):
+
+```bash
+MONGODB_DB=e_elections_test npx next start -p 3005
+npx tsx scripts/group-test.ts
+npx tsx scripts/school-test.ts
+```
+
 Face recognition and fingerprints need a secure context: use `localhost`, or an HTTPS tunnel when testing on a phone.
 
 ## Project layout
 
 ```
-src/app/          pages (vote, verify, ballot, results, register, setup) and API routes
+src/app/          pages (vote, verify, ballot, results, register, setup, start, e/[slug]) and API routes
 src/lib/          hash chain, ledger, biometric vault, face maths, WebAuthn, rate limiting, audit log
-src/models/       MongoDB models (Voter, Candidate, VoteLedger, Election, AuditLog)
+src/models/       MongoDB models (Voter, Candidate, VoteLedger, Election, AuditLog, Group)
 scripts/          seeding, admin reset, security tests, end-to-end election test
 public/mediapipe/ camera face tracker (MediaPipe, self-hosted)
 ml-models/        server face models (downloaded, not in the repository)

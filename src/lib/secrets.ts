@@ -24,7 +24,10 @@ function key(envName: string, label: string): Buffer {
 let ledger: Buffer | undefined;
 let biometric: Buffer | undefined;
 let card: Buffer | undefined;
+let group: Buffer | undefined;
 
 export const ledgerKey = () => (ledger ??= key("LEDGER_SECRET", "ledger-seal-v1"));
 export const biometricKey = () => (biometric ??= key("BIOMETRIC_KEY", "biometric-aes-256-gcm-v1"));
 export const cardKey = () => (card ??= key("CARD_SECRET", "voter-card-v1"));
+/** Makes the one-time codes and organiser keys of group elections (lib/groupVote.ts). */
+export const groupKey = () => (group ??= key("GROUP_SECRET", "group-election-v1"));

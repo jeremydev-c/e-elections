@@ -155,7 +155,7 @@ function ResultsDashboard() {
     <main className="mx-auto min-h-dvh max-w-6xl space-y-8 px-4 py-12">
       <PageTitle eyebrow={t("results.eyebrow")} title={t("results.title")}>
         <div className="flex items-center gap-2 text-xs">
-          <span className="flex items-center gap-2 whitespace-nowrap rounded-full border border-line-strong px-3 py-1.5 font-mono uppercase tracking-wider text-ink-soft">
+          <span className="flex items-center gap-2 whitespace-nowrap border border-line-strong px-3 py-1.5 font-semibold text-ink-soft">
             <span className={`size-2 rounded-full ${autoRefresh ? "animate-pulse bg-clay" : "bg-ink-faint"}`} />
             {autoRefresh ? t("results.live") : t("results.paused")}
             {secondsAgo !== null && <span className="normal-case tracking-normal text-ink-faint">· {t("common.secondsAgo", { s: secondsAgo })}</span>}
@@ -198,7 +198,7 @@ function ResultsDashboard() {
           value={status ? (t(`results.statusValues.${status}`) ?? status) : "…"}
           sub={data?.election.name ?? t("results.defaultName")}
         />
-        <Figure label={t("results.turnout")} value={`${data?.election.turnoutPercent ?? 0}%`} sub={<Bar percent={data?.election.turnoutPercent ?? 0} color="#0b5d3b" />} />
+        <Figure label={t("results.turnout")} value={`${data?.election.turnoutPercent ?? 0}%`} sub={<Bar percent={data?.election.turnoutPercent ?? 0} color="#00623a" />} />
         <Figure
           label={t("results.ballotsCast")}
           value={num(data?.election.totalVotesCast ?? 0)}
@@ -216,7 +216,7 @@ function ResultsDashboard() {
       {data?.audit.merkleRoot && (
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-ink-soft">
           <Fingerprint className="size-4 text-forest" aria-hidden />
-          <span className="uppercase tracking-wider text-ink-faint">{t("results.fingerprint")}</span>
+          <span className="font-sans text-[13px] font-semibold text-ink-soft">{t("results.fingerprint")}</span>
           <span className="break-all text-ink">{data.audit.merkleRoot}</span>
           <span className="text-ink-faint">· {t("results.chains", { n: data.audit.chains })}</span>
         </p>
@@ -231,7 +231,7 @@ function ResultsDashboard() {
                 key={pos}
                 onClick={() => setPosition(pos)}
                 aria-pressed={position === pos}
-                className={`rounded-full px-3.5 py-1.5 text-sm transition ${
+                className={`px-3.5 py-1.5 text-sm transition ${
                   position === pos ? "bg-ink font-semibold text-paper" : "text-ink-soft hover:bg-paper-2 hover:text-ink"
                 }`}
               >
@@ -322,7 +322,7 @@ function ResultsDashboard() {
                       </div>
                     </div>
                     <div className="mt-3">
-                      <Bar percent={c.percent} color={c.partyColor || "#0b5d3b"} thick />
+                      <Bar percent={c.percent} color={c.partyColor || "#00623a"} thick />
                     </div>
                   </li>
                 );
@@ -359,7 +359,7 @@ function ResultsDashboard() {
                       <span className="text-ink">{c.county}</span>
                       <span className="font-mono tabular-nums text-ink-soft">{num(c.ballots)}</span>
                     </div>
-                    <Bar percent={(c.ballots / Math.max(1, data.election.totalVotesCast)) * 100} color="#0b5d3b" />
+                    <Bar percent={(c.ballots / Math.max(1, data.election.totalVotesCast)) * 100} color="#00623a" />
                   </li>
                 ))}
               </ul>
@@ -379,7 +379,7 @@ function Figure(props: { label: string; value: string; sub: React.ReactNode; ton
   const bad = props.tone === "bad";
   return (
     <div className={`flex flex-col gap-2 border-line p-5 [&:not(:last-child)]:border-r max-lg:[&:nth-child(2)]:border-r-0 max-lg:[&:nth-child(-n+2)]:border-b ${bad ? "bg-clay-soft" : "bg-surface"}`}>
-      <span className={`flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] ${bad ? "text-clay" : props.tone === "good" ? "text-forest" : "text-ink-faint"}`}>
+      <span className={`flex items-center gap-1.5 text-[13px] font-semibold ${bad ? "text-clay" : props.tone === "good" ? "text-forest" : "text-ink-faint"}`}>
         {props.icon} {props.label}
       </span>
       <span className={`font-display text-4xl leading-none tabular-nums ${bad ? "text-clay" : "text-ink"}`}>{props.value}</span>
@@ -390,9 +390,9 @@ function Figure(props: { label: string; value: string; sub: React.ReactNode; ton
 
 function Bar({ percent, color, thick }: { percent: number; color: string; thick?: boolean }) {
   return (
-    <div className={`w-full overflow-hidden rounded-full bg-paper-2 ${thick ? "h-2.5" : "mt-1 h-1.5"}`}>
+    <div className={`w-full overflow-hidden bg-paper-2 ${thick ? "h-2.5" : "mt-1 h-1.5"}`}>
       <div
-        className="h-full rounded-full transition-[width] duration-700 ease-out"
+        className="h-full transition-[width] duration-700 ease-out"
         style={{ width: `${Math.min(100, Math.max(percent > 0 ? 2 : 0, percent))}%`, backgroundColor: color }}
       />
     </div>

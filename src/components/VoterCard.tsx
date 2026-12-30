@@ -30,9 +30,9 @@ const H = 540;
 const INK = "#13150f";
 const SOFT = "#5d6157";
 const PAPER = "#f6f3ea";
-const SANS = "var(--font-sans)";
+const SANS = "var(--font-schibsted)";
 const MONO = "var(--font-mono)";
-const SERIF = "var(--font-display)";
+const SERIF = "var(--font-instrument)";
 
 const noSubscribe = () => () => {};
 

@@ -89,6 +89,10 @@ async function main() {
     impostorPairs: diff.length,
   });
   times.sort((a, b) => a - b);
+  // Score distribution for the write-up's histogram: how far apart same-person and different-person pairs fall.
+  const BIN = 0.05;
+  const bins = Array.from({ length: Math.round(1.2 / BIN) + 1 }, (_, i) => Math.round((-0.2 + i * BIN) * 100) / 100);
+  const count = (xs: number[]) => bins.map((lo) => xs.filter((x) => x >= lo && x < lo + BIN).length);
   const result = {
     date: new Date().toISOString(),
     model: `SCRFD-10GF @320 + 5-point alignment + ArcFace R50 (WebFace600K)${process.env.FACE_FLIP === "off" ? "" : " + flip averaging"}`,
@@ -102,6 +106,7 @@ async function main() {
     atAppThreshold: at(FACE_MATCH_MIN),
     atZeroFalseAccepts: at(Math.ceil(diff[diff.length - 1] * 1000) / 1000 + 0.001),
     msPerImage: { median: Math.round(times[Math.floor(times.length / 2)]), p95: Math.round(times[Math.floor(times.length * 0.95)]) },
+    histogram: { binStart: bins, binWidth: BIN, samePerson: count(same), differentPeople: count(diff) },
   };
   console.log(JSON.stringify(result, null, 1));
   writeFileSync(path.join("scripts", "lfw-results.json"), JSON.stringify(result, null, 1) + "\n");

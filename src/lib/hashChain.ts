@@ -216,13 +216,13 @@ export function verifyLedger(ballots: SealedBallot[], heads: ChainHeadRecord[], 
 }
 
 // No 0/O/1/I to avoid confusion when voters type their receipt.
-const RECEIPT_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+export const RECEIPT_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
 /** e.g. KE-2027-8F92-K7QX (40 bits of randomness, cryptographically secure). */
-export function generateReceiptCode(): string {
+export function generateReceiptCode(prefix = "KE-2027"): string {
   const pick = (n: number) =>
     Array.from({ length: n }, () => RECEIPT_ALPHABET[randomInt(RECEIPT_ALPHABET.length)]).join("");
-  return `KE-2027-${pick(4)}-${pick(4)}`;
+  return `${prefix}-${pick(4)}-${pick(4)}`;
 }
 
 export const randomToken = (bytes = 32) => randomBytes(bytes).toString("base64url");

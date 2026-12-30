@@ -52,5 +52,16 @@ next-env.d.ts
 /docs/*
 !/docs/screenshots/
 
+# The photo reader's files, copied from node_modules by scripts/copy-ocr.mjs after npm install
+/public/ocr/
+
 # Face model weights (research licence: fetched by scripts/fetch-face-models.ts, never committed)
 /ml-models/
+
+# FUSE Blueprint case packet: must never be shared publicly (rule 10)
+hackathons/fuse-blueprint-2026/packet/
+hackathons/fuse-blueprint-2026/packet-notes.md
+fuse competition/
+hackathons/fuse-blueprint-2026/
+second-shift/
+devpost images/

@@ -88,7 +88,7 @@ export function LedgerAuditPanel({ live }: { live: LiveAudit | null }) {
   const issues = live?.issues ?? full?.issues ?? [];
 
   return (
-    <section className="glass space-y-6 p-6 sm:p-9" aria-labelledby="audit-heading">
+    <section id="audit" className="glass scroll-mt-28 space-y-6 p-6 sm:p-9" aria-labelledby="audit-heading">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="eyebrow">{t("audit.eyebrow")}</p>
@@ -153,7 +153,7 @@ export function LedgerAuditPanel({ live }: { live: LiveAudit | null }) {
       {sim && (
         <div className="space-y-4 animate-fade-up">
           <div className="overflow-hidden rounded-2xl border border-clay bg-clay-soft" role="alert">
-            <div className="flex items-center gap-2 bg-clay px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-white">
+            <div className="flex items-center gap-2 bg-clay px-5 py-2.5 text-[13px] font-semibold text-white">
               <Skull className="size-4" /> {t("audit.intrusion")}
             </div>
             <div className="space-y-4 p-5 text-sm text-clay">
@@ -201,7 +201,7 @@ export function LedgerAuditPanel({ live }: { live: LiveAudit | null }) {
       <div className="card space-y-3">
         <p className="font-semibold text-ink">{props.title}</p>
         <p
-          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold ${
             props.detected ? "bg-forest-soft text-forest" : "bg-clay-soft text-clay"
           }`}
         >

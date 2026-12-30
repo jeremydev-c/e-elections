@@ -57,6 +57,11 @@ export default function BallotPage() {
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
 
+  // Each new screen starts at its top, so nobody misses the message that the vote was cast.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [activeSeatIdx, reviewMode, castResult]);
+
   // Load the voter session and the candidates for their region.
   useEffect(() => {
     async function init() {
@@ -230,7 +235,7 @@ export default function BallotPage() {
                     </span>
                     <span className="mt-1 block truncate text-lg font-semibold text-ink">{selected?.name ?? t("ballot.noneSelected")}</span>
                     <span className="flex items-center gap-2 text-sm text-ink-soft">
-                      <span className="size-2.5 rounded-full" style={{ backgroundColor: selected?.partyColor ?? "#85897d" }} />
+                      <span className="size-2.5 rounded-full" style={{ backgroundColor: selected?.partyColor ?? "#6d6d66" }} />
                       {selected?.party}
                     </span>
                   </span>

@@ -9,7 +9,8 @@
     "lint": "eslint",
     "build:regions": "tsx scripts/build-regions.ts",
     "seed": "tsx scripts/seed.ts",
-    "reset-admin": "tsx scripts/reset-admin.ts"
+    "reset-admin": "tsx scripts/reset-admin.ts",
+    "postinstall": "node scripts/copy-ocr.mjs"
   },
   "dependencies": {
     "@aws-amplify/ui-react-liveness": "^3.7.0",
@@ -18,25 +19,29 @@
     "@mediapipe/tasks-vision": "^1.1.1",
     "@simplewebauthn/browser": "^14.0.0",
     "@simplewebauthn/server": "^14.0.3",
+    "@tesseract.js-data/eng": "^1.0.0",
     "aws-amplify": "^6.22.2",
     "jose": "^6.2.12",
     "lucide-react": "^1.59.0",
-    "mongoose": "^9.11.2",
-    "next": "16.4.2",
+    "mongoose": "^9.13.7",
+    "next": "16.5.3",
     "onnxruntime-node": "^1.30.0",
     "qrcode": "^1.5.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "recharts": "^3.10.1",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "tesseract.js": "^7.0.0",
+    "three": "0.160.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "0.160.0",
     "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5"

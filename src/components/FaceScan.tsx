@@ -134,7 +134,7 @@ function SwitchCameraButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-ink/70 px-3 py-1.5 text-xs font-semibold text-paper backdrop-blur hover:bg-ink/90"
+      className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 bg-ink/70 px-3 py-1.5 text-xs font-semibold text-paper backdrop-blur hover:bg-ink/90"
     >
       <SwitchCamera className="size-4" aria-hidden /> {t("faceScan.switchCamera")}
     </button>
@@ -386,13 +386,13 @@ export function FaceScan({ getChallenge, onScan, actionLabel }: Props) {
                 <span key={`f${i}`} className="size-2.5 rounded-full" style={{ background: i < frontCount ? "#8fd19e" : "rgba(255,255,255,0.35)" }} />
               ))}
               {steps.map((s, i) => (
-                <span key={s} className="rounded-full px-2 text-xs font-semibold leading-5" style={{ background: i < stepIndex ? "#8fd19e" : i === stepIndex ? "#f0b35a" : "rgba(255,255,255,0.25)", color: "#1f2219" }}>
+                <span key={s} className="px-2 text-xs font-semibold leading-5" style={{ background: i < stepIndex ? "#8fd19e" : i === stepIndex ? "#f0b35a" : "rgba(255,255,255,0.25)", color: "#1f2219" }}>
                   {ICONS[s]}
                 </span>
               ))}
             </div>
             <div className="absolute inset-x-4 bottom-5 text-center">
-              <span className="inline-block rounded-full bg-ink/75 px-4 py-2 text-base font-semibold text-paper shadow-lg">
+              <span className="inline-block bg-ink/75 px-4 py-2 text-base font-semibold text-paper shadow-lg">
                 {prompt && <span className="mr-1.5 text-amber-300">{ICONS[prompt]}</span>}
                 {t(hint)}
               </span>
@@ -588,7 +588,7 @@ export function CardPhotoCapture({ onCapture }: { onCapture: (image: string) => 
               {(["alone", "straight", "eyes", "still"] as const).map((k) => (
                 <li
                   key={k}
-                  className={`flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${checks[k] ? "bg-[#8fd19e] text-ink" : "bg-ink/60 text-paper/80"}`}
+                  className={`flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-semibold ${checks[k] ? "bg-[#8fd19e] text-ink" : "bg-ink/60 text-paper/80"}`}
                 >
                   {checks[k] ? <Check className="size-3" aria-hidden /> : <span className="size-3 rounded-full border border-paper/60" aria-hidden />}
                   {t(`faceScan.photo.checks.${k}`)}
@@ -596,7 +596,7 @@ export function CardPhotoCapture({ onCapture }: { onCapture: (image: string) => 
               ))}
             </ul>
             <div className="absolute inset-x-4 bottom-4 text-center">
-              <span className="inline-block rounded-full bg-ink/75 px-4 py-2 text-base font-semibold text-paper shadow-lg">
+              <span className="inline-block bg-ink/75 px-4 py-2 text-base font-semibold text-paper shadow-lg">
                 {count !== null ? t("faceScan.photo.countdown", { n: Math.max(count, 1) }) : t(hint)}
               </span>
             </div>
@@ -632,7 +632,7 @@ export function CardPhotoCapture({ onCapture }: { onCapture: (image: string) => 
             <figure className="mx-auto w-fit">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={onCard} alt="" className="h-[150px] w-[120px] rounded-lg border border-line-strong object-cover shadow-sm" />
-              <figcaption className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">{t("faceScan.photo.onCard")}</figcaption>
+              <figcaption className="mt-1 text-[13px] font-semibold text-ink-faint">{t("faceScan.photo.onCard")}</figcaption>
             </figure>
           )}
           <p className="text-sm text-ink-soft">{t("faceScan.photo.review")}</p>

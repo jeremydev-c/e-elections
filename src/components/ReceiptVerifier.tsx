@@ -91,7 +91,7 @@ export function ReceiptVerifier({ initialCode = "", compact = false }: { initial
               {result.verified ? <ShieldCheck className="size-5" /> : <ShieldAlert className="size-5" />}
               {result.verified ? t("receipt.ok") : t("receipt.bad")}
             </p>
-            <span className="rounded-full bg-surface px-2.5 py-0.5 font-mono text-xs text-ink">{t("receipt.block", { n: result.block.seq })}</span>
+            <span className="bg-surface px-2.5 py-0.5 font-mono text-xs text-ink">{t("receipt.block", { n: result.block.seq })}</span>
           </div>
           <div className={`grid gap-2 text-xs ${compact ? "" : "sm:grid-cols-2"}`}>
             <Check ok={result.proof.hashIntegrity} label={t("receipt.hash")} />

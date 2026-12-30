@@ -238,7 +238,7 @@ export default function SetupPage() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="border-line bg-surface p-4 [&:not(:last-child)]:border-r max-sm:[&:nth-child(2)]:border-r-0 max-sm:[&:nth-child(-n+2)]:border-b">
-      <dt className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-faint">{label}</dt>
+      <dt className="text-[13px] font-semibold text-ink-faint">{label}</dt>
       <dd className="mt-2 font-display text-3xl leading-none tabular-nums text-ink">{value}</dd>
     </div>
   );

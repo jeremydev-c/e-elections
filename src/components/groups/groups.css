@@ -1,0 +1,88 @@
+/* Group elections (/start and /e/...): each screen is one band of the flag, in the same studio light as the home page. */
+.st { display: flex; min-height: calc(100svh - 70px); flex-direction: column; margin-bottom: -6rem; }
+.st-black { background: radial-gradient(75% 60% at 50% 88%, #3a332c 0, #161412 48%, #070707 100%); color: #fff; }
+.st-white { background: radial-gradient(80% 90% at 50% 40%, #fff 0 35%, #e2e0dc 100%); color: #0b0b0b; }
+.st-red { background: radial-gradient(70% 80% at 46% 38%, #cf1626 0, #bf0d1e 45%, #7c0410 100%); color: #fff; }
+.st-green { background: radial-gradient(75% 85% at 32% 42%, #0a7a4b 0, #00623a 50%, #003a22 100%); color: #fff; }
+
+.st-title {
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-size: clamp(38px, 6.6vw, 92px);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  font-variation-settings: "wdth" 112;
+  outline: none;
+  animation: st-stretch 1.1s cubic-bezier(0.16, 0.9, 0.2, 1) both;
+}
+@keyframes st-stretch { from { font-variation-settings: "wdth" 50; opacity: 0; } 30% { opacity: 1; } }
+
+.st-kind { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 14px; padding: 8px 0; text-align: center; }
+.st-disc { width: min(100%, clamp(120px, 17vw, 210px)); filter: drop-shadow(0 14px 16px rgb(0 0 0 / 0.55)); transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.st-kind:hover .st-disc,
+.st-kind:focus-visible .st-disc { transform: rotate(40deg) scale(1.05); }
+.st-kind[aria-pressed="true"] > span { text-decoration: underline; text-decoration-color: #ffc02e; text-decoration-thickness: 4px; text-underline-offset: 8px; }
+
+/* A name written on a line, not in a box. */
+.st-line { width: 100%; border-bottom: 4px solid #0b0b0b; background: none; padding: 8px 0; font-size: clamp(24px, 4vw, 50px); line-height: 1.15; outline: none; }
+.st-line::placeholder { color: #8d8d85; }
+.st-line:focus { border-color: #00623a; }
+.st-line-small { border-bottom-width: 2px; padding: 4px 0; font-size: 1.5rem; }
+
+.st-solid,
+.st-outline { display: inline-flex; min-height: 56px; align-items: center; justify-content: center; gap: 10px; padding: 12px 26px; font-size: 17px; font-weight: 700; transition: background-color 0.2s, color 0.2s; }
+.st-solid { background: #fff; color: #0b0b0b; }
+.st-solid:hover { background: #ffc02e; }
+.st-outline { box-shadow: inset 0 0 0 2px currentColor; }
+.st-outline:hover { background: rgb(255 255 255 / 0.14); }
+.st-white .st-solid { background: #0b0b0b; color: #fff; }
+.st-white .st-solid:hover { background: #00623a; }
+.st-white .st-outline:hover { background: rgb(0 0 0 / 0.07); }
+.st-solid:disabled,
+.st-outline:disabled { opacity: 0.6; }
+
+.st-option { min-height: 60px; padding: 12px 20px; text-align: left; font-size: 18px; font-weight: 700; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.55); transition: background-color 0.2s, color 0.2s; }
+.st-option:hover { background: rgb(255 255 255 / 0.12); }
+.st-option[aria-checked="true"] { background: #ffc02e; color: #0b0b0b; box-shadow: none; }
+
+.st-problem { margin-top: 28px; max-width: 46em; border-left: 6px solid #bf0d1e; background: #fff; padding: 14px 18px; font-weight: 600; color: #930715; }
+.st-red .st-problem { border-color: #ffc02e; }
+.st a:focus-visible,
+.st button:focus-visible { outline: 3px solid #ffc02e; outline-offset: 4px; }
+.st-white button:focus-visible { outline-color: #00623a; }
+
+/* Where class lists are dropped. */
+.st-drop { display: flex; max-width: 56rem; flex-wrap: wrap; align-items: center; gap: 18px 26px; border: 3px dashed rgb(255 255 255 / 0.65); padding: 26px; }
+.st-drop-over { background: rgb(255 255 255 / 0.16); border-color: #ffc02e; }
+.st-doubt { border-color: #e79a00; background: #fff3d1; }
+
+/* A booth fills the screen: big enough to read from where the voter stands. */
+.st-full { min-height: 100svh; margin-bottom: 0; }
+.st-digits { font-family: var(--font-display); font-weight: 850; font-size: clamp(72px, 19vw, 260px); line-height: 1; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.st-timer { height: 6px; background: #ffc02e; transform-origin: left; animation: st-timer 15s linear forwards; }
+@keyframes st-timer { to { transform: scaleX(0); } }
+
+/* The desk: every name is one big button. */
+.st-name { display: flex; min-height: 60px; width: 100%; align-items: center; gap: 14px; background: #fff; padding: 10px 16px; text-align: left; font-size: 18px; font-weight: 700; box-shadow: inset 0 0 0 1.5px #b9b9b1; transition: box-shadow 0.15s; }
+.st-name:enabled:hover { box-shadow: inset 0 0 0 3px #00623a; }
+.st-name:disabled { background: transparent; color: #5d5d56; box-shadow: inset 0 0 0 1px #d5d5ce; }
+
+/* Ballot choices: the ring is an empty bead until it is picked. */
+.st-pick { display: flex; width: 100%; min-height: 60px; align-items: center; gap: 16px; padding: 12px 16px; text-align: left; font-size: 18px; font-weight: 600; box-shadow: inset 0 0 0 1.5px #b9b9b1; background: #fff; transition: box-shadow 0.15s; }
+.st-pick:hover { box-shadow: inset 0 0 0 2px #0b0b0b; }
+.st-pick[aria-checked="true"] { box-shadow: inset 0 0 0 3px #00623a; }
+.st-pick > i { width: 19px; height: 24px; flex: none; border-radius: 9px; box-shadow: inset 0 0 0 2px #77776f; }
+.st-pick[aria-checked="true"] > i { box-shadow: none; animation: st-drop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+@keyframes st-drop { from { transform: translateY(-26px); opacity: 0; } }
+
+.st-code { width: 100%; max-width: 11.5em; border-bottom: 4px solid #fff; background: none; padding: 6px 0; font-family: var(--font-display); font-size: clamp(34px, 8vw, 72px); letter-spacing: 0.06em; text-transform: uppercase; outline: none; }
+.st-code::placeholder { color: rgb(255 255 255 / 0.32); }
+.st-code:focus { border-color: #ffc02e; }
+
+/* Slips to cut out: two across, one per voter, nothing else on the paper. */
+.slips-print { display: none; }
+@media print {
+  body:has(> .slips-print) > :not(.slips-print) { display: none !important; }
+  .slips-print { display: grid; grid-template-columns: 1fr 1fr; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slip { display: flex; min-height: 44mm; break-inside: avoid; align-items: center; gap: 5mm; border: 0.2mm dashed #9a9a9a; padding: 5mm; color: #000; }
+}

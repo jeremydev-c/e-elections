@@ -75,7 +75,7 @@ function CardCheck() {
                 : []),
             ].map(([k, v]) => (
               <div key={k}>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">{k}</dt>
+                <dt className="text-[13px] font-semibold text-ink-faint">{k}</dt>
                 <dd className={`mt-0.5 font-semibold text-ink ${k === t("card.cardNo") ? "font-mono" : ""}`}>{v}</dd>
               </div>
             ))}

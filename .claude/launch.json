@@ -2,6 +2,15 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "e-elections-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
       "name": "e-elections-test-db",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
@@ -83,6 +92,48 @@
         "3201"
       ],
       "port": 3201
+    },
+    {
+      "name": "second-shift-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        "second-shift",
+        "--",
+        "-p",
+        "3300"
+      ],
+      "port": 3300
+    },
+    {
+      "name": "portfolio-prod",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "jeremy-portfolio",
+        "next",
+        "start",
+        "jeremy-portfolio",
+        "-p",
+        "3101"
+      ],
+      "port": 3101
+    },
+    {
+      "name": "design-lab",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "3400",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "docs/design-lab"
+      ],
+      "port": 3400
     }
   ]
 }

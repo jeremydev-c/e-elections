@@ -3,19 +3,11 @@ import QRCode from "qrcode";
 import { Types } from "mongoose";
 import { connectDB } from "@/lib/mongodb";
 import { audit } from "@/lib/audit";
+import { siteOrigin } from "@/lib/origin";
 import { getAdmin } from "@/lib/session";
 import { getConstituency, getCounty, getWard } from "@/lib/regions";
 import { cardNumber, cardToken } from "@/lib/voterCard";
 import { Voter } from "@/models/Voter";
-
-/** Where a scanned QR code should open: the pinned public address, else this request's own. */
-function siteOrigin(req: NextRequest): string {
-  const pinned = process.env.APP_ORIGIN;
-  if (pinned) return new URL(pinned).origin;
-  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "localhost:3000";
-  const proto = req.headers.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  return `${proto}://${host}`;
-}
 
 /**
  * GET /api/voters/:id/card  (officials only)

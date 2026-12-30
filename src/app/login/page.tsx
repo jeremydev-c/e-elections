@@ -215,7 +215,7 @@ export default function VoterLoginPage() {
           {/* Double-vote alert */}
           {denied && (
             <div role="alert" className="mb-6 overflow-hidden rounded-2xl border border-clay bg-clay-soft animate-fade-up">
-              <div className="flex items-center gap-2 bg-clay px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-white">
+              <div className="flex items-center gap-2 bg-clay px-5 py-2.5 text-[13px] font-semibold text-white">
                 <ShieldAlert className="size-4" aria-hidden /> {t("login.alertTitle")}
               </div>
               <div className="space-y-2 p-5">
@@ -416,7 +416,7 @@ export default function VoterLoginPage() {
             </ul>
           </div>
           <div className="rounded-2xl bg-night p-7 text-paper/70">
-            <ShieldCheck className="size-6 text-[#e8c167]" aria-hidden />
+            <ShieldCheck className="size-6 text-[#ffc02e]" aria-hidden />
             <p className="mt-4 font-display text-[1.7rem] leading-tight text-paper">{t("login.secretTitle")}</p>
             <p className="mt-2 text-sm leading-relaxed">{t("login.secretText")}</p>
           </div>

@@ -4,48 +4,53 @@
 @source not "../../explainer-video";
 
 /* ---------------------------------------------------------------------------
-   E-ELECTIONS · "Uwazi" (openness) design system.
-   Civic editorial: the calm of a well-set national newspaper or passport page.
-   Stone-white paper, near-black ink, the flag's green for "go" and its red
-   only as a signal. Flat surfaces, hairline rules, big serif headlines,
-   a crisp news grotesk for everything else. No gradients, no glow.
+   E-ELECTIONS · "Uzi" (thread) design system.
+   The Kenyan flag and Kenyan beadwork. The home page is the flag itself, with one
+   string of beads (components/home). Every other page is the calm version: white
+   paper, black ink, wide heavy headlines, square corners, green for "go" and red
+   only as a signal.
 --------------------------------------------------------------------------- */
 @theme {
-  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-sans: var(--font-host), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anybody), var(--font-host), ui-sans-serif, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   /* Paper and surfaces */
-  --color-paper: #f3f1ea;
-  --color-paper-2: #e9e5da;
-  --color-surface: #fbfaf6;
-  --color-line: #dcd7ca;
-  --color-line-strong: #c2bba9;
+  --color-paper: #f4f4f2;
+  --color-paper-2: #e6e6e2;
+  --color-surface: #ffffff;
+  --color-line: #dcdcd7;
+  --color-line-strong: #b5b5ad;
 
   /* Ink */
-  --color-ink: #13150f;
-  --color-ink-soft: #4a4e44;
-  --color-ink-faint: #85897d;
+  --color-ink: #0b0b0b;
+  --color-ink-soft: #44443f;
+  --color-ink-faint: #6d6d66;
 
   /* Night (dark bands) */
-  --color-night: #0f1411;
-  --color-night-2: #19201b;
+  --color-night: #0b0b0b;
+  --color-night-2: #262622;
 
   /* Kenyan green (primary, "verified", "go") */
-  --color-forest: #0b5d3b;
-  --color-forest-deep: #073f28;
-  --color-forest-soft: #e0ede4;
+  --color-forest: #00623a;
+  --color-forest-deep: #004527;
+  --color-forest-soft: #dcefe4;
   --color-leaf: #3f8b5f;
 
   /* Flag red (alerts, tamper) */
-  --color-clay: #b4261c;
-  --color-clay-deep: #8b1b13;
-  --color-clay-soft: #f6e0dc;
+  --color-clay: #bf0d1e;
+  --color-clay-deep: #930715;
+  --color-clay-soft: #fbe1e2;
 
   /* Ochre (highlights, warnings) */
   --color-ochre: #bf891d;
   --color-ochre-deep: #7b5610;
   --color-ochre-soft: #f4e9cf;
+
+  /* Square, like the bands of the flag */
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
 
   --animate-scan: scan 2.4s ease-in-out infinite;
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -60,8 +65,8 @@
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes pulse-ring {
-    0% { box-shadow: 0 0 0 0 rgb(11 93 59 / 0.35); }
-    100% { box-shadow: 0 0 0 16px rgb(11 93 59 / 0); }
+    0% { box-shadow: 0 0 0 0 rgb(0 98 58 / 0.35); }
+    100% { box-shadow: 0 0 0 16px rgb(0 98 58 / 0); }
   }
 }
 
@@ -82,7 +87,6 @@ body {
   background-color: var(--color-paper);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  font-feature-settings: "ss01", "cv11";
 }
 
 h1, h2, h3 {
@@ -92,11 +96,12 @@ p {
   text-wrap: pretty;
 }
 
-/* The display serif has one weight: never fake a bold. */
+/* Wide and heavy, like letters stamped on a ballot box. */
 .font-display {
-  font-weight: 400 !important;
+  font-weight: 800;
+  font-variation-settings: "wdth" 104;
   font-synthesis: none;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
 }
 
 ::selection {
@@ -128,7 +133,7 @@ p {
     disabled:cursor-not-allowed disabled:bg-paper disabled:opacity-60;
 }
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold tracking-[-0.005em] transition
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-[15px] font-semibold tracking-[-0.005em] transition
     focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-forest/25
     active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100;
 }
@@ -144,9 +149,9 @@ p {
 @utility btn-danger {
   @apply btn bg-clay text-white hover:bg-clay-deep;
 }
-/* Small label above a heading: monospaced, like a section mark in a printed report. */
+/* Small plain label above a heading. */
 @utility eyebrow {
-  @apply font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ink-soft;
+  @apply text-[15px] font-semibold text-ink-soft;
 }
 @utility rule {
   @apply h-px w-full bg-line;
@@ -156,34 +161,14 @@ p {
 @utility flag-bar {
   background: linear-gradient(
     90deg,
-    #13150f 0 31%,
-    #fbfaf6 31% 34.5%,
-    #b4261c 34.5% 65.5%,
-    #fbfaf6 65.5% 69%,
-    #0b5d3b 69% 100%
+    #0b0b0b 0 31%,
+    #fff 31% 34.5%,
+    #bf0d1e 34.5% 65.5%,
+    #fff 65.5% 69%,
+    #00623a 69% 100%
   );
 }
 
-/* Woven kikoi stripe, used as a quiet textile accent between sections. */
-@utility kikoi {
-  background: repeating-linear-gradient(
-    90deg,
-    #0b5d3b 0 14px,
-    #f3f1ea 14px 16px,
-    #bf891d 16px 22px,
-    #f3f1ea 22px 24px,
-    #b4261c 24px 30px,
-    #f3f1ea 30px 32px,
-    #13150f 32px 36px,
-    #f3f1ea 36px 38px
-  );
-}
-/* Perforated tear-off edge for the paper receipt illustration. */
-@utility perforated {
-  background-image: radial-gradient(circle at 8px 0, transparent 6px, var(--color-surface) 6.5px);
-  background-size: 16px 12px;
-  background-repeat: repeat-x;
-}
 
 @media print {
   @page { size: A4; margin: 14mm; }

@@ -396,7 +396,7 @@ function RegistrationWizard() {
           const state = step > n ? "done" : step === n ? "active" : "todo";
           return (
             <li key={n} className="flex flex-col gap-2">
-              <span className={`h-1 rounded-full ${state === "todo" ? "bg-line" : state === "done" ? "bg-forest" : "bg-ink"}`} />
+              <span className={`h-1 ${state === "todo" ? "bg-line" : state === "done" ? "bg-forest" : "bg-ink"}`} />
               <span className={`flex items-center gap-1.5 text-xs font-semibold ${state === "todo" ? "text-ink-faint" : "text-ink"}`}>
                 <Icon className="size-3.5 shrink-0" aria-hidden />
                 <span className="truncate">{t(`register.steps.${key}`)}</span>
@@ -566,7 +566,7 @@ function RegistrationWizard() {
                 />
               ) : !cardPhoto ? (
                 <div className="space-y-3">
-                  <p className="text-center font-mono text-[11px] uppercase tracking-[0.14em] text-forest">{t("register.photoStep")}</p>
+                  <p className="text-center text-[13px] font-semibold text-forest">{t("register.photoStep")}</p>
                   <CardPhotoCapture
                     onCapture={(image) => {
                       setError("");
@@ -576,15 +576,15 @@ function RegistrationWizard() {
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <div className="mx-auto flex w-fit items-center gap-3 rounded-full border border-line bg-paper py-1.5 pl-1.5 pr-2">
+                  <div className="mx-auto flex w-fit items-center gap-3 border border-line bg-paper py-1.5 pl-1.5 pr-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={cardPhoto} alt={t("register.photoAlt")} className="size-10 rounded-full object-cover -scale-x-100" />
                     <span className="text-sm font-medium text-ink">{t("register.photoReady")}</span>
-                    <button type="button" id="reg-retake-photo" className="rounded-full px-3 py-1 text-xs font-semibold text-forest hover:bg-forest-soft" onClick={() => setCardPhoto(null)} disabled={busy}>
+                    <button type="button" id="reg-retake-photo" className="px-3 py-1 text-xs font-semibold text-forest hover:bg-forest-soft" onClick={() => setCardPhoto(null)} disabled={busy}>
                       {t("register.retakePhoto")}
                     </button>
                   </div>
-                  <p className="text-center font-mono text-[11px] uppercase tracking-[0.14em] text-forest">{t("register.scanStep")}</p>
+                  <p className="text-center text-[13px] font-semibold text-forest">{t("register.scanStep")}</p>
                   <FaceScan getChallenge={getChallenge} onScan={submitFace} actionLabel={t("register.capture")} />
                 </div>
               )}
@@ -611,7 +611,7 @@ function RegistrationWizard() {
           {step === 3 && registered && (
             <div className="space-y-7 text-center">
               {registered.photoDataUrl && (
-                <div className="mx-auto flex w-fit items-center gap-3 rounded-full border border-line bg-paper py-1.5 pl-1.5 pr-5">
+                <div className="mx-auto flex w-fit items-center gap-3 border border-line bg-paper py-1.5 pl-1.5 pr-5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={registered.photoDataUrl} alt={t("register.photoAlt")} className="size-11 rounded-full object-cover" />
                   <div className="text-left text-xs">

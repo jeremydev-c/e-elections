@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     "jeremy-portfolio/**",
     "clients/**",
     "explainer-video/**",
+    "public/ocr/**",
   ]),
 ]);
 
